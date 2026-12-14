@@ -18,7 +18,7 @@ typedef struct {
 
 
 /* ===== PROTOTYPE BAGIAN A ===== */
-int  bacaJumlahSensor(void);
+void bacaJumlahSensor(int *N);
 int  validasiSensor(char kode[], char nama[], int jenis, double nilai, double batas);
 int  kodeSudahAda(Sensor data[], int jumlah, char kode[]);
 int  tambahSensor(Sensor data[], int jumlah);
@@ -51,9 +51,9 @@ int main(void)
     return 0;
 }
 
-int bacaJumlahSensor(void)
+void bacaJumlahSensor(int *N);
 {
-    return 0;
+
 }
 
 int validasiSensor(char kode[], char nama[], int jenis, double nilai, double batas)
