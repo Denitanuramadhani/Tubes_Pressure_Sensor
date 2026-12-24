@@ -2,21 +2,38 @@
 #include <string.h>
 #include "sensor.h"
 
+/* Buang sisa karakter di baris input, agar input salah (mis. huruf)
+   tidak terbaca ulang oleh scanf berikutnya. Berhenti juga di EOF supaya
+   tidak macet. Hanya dipakai di file ini. */
+static void bersihkanInput(void)
+{
+    int c;
+
+    do {
+        c = getchar();
+    } while (c != '\n' && c != EOF);
+}
+
 /* Baca jumlah maksimal sensor, ulangi sampai 1..MAX_SENSOR.
-   Return: jumlah sensor yang valid. */
+   Return: jumlah sensor yang valid.
+   hasil dicek lebih dulu: jika scanf gagal (bukan angka), n belum terisi
+   dan tidak boleh dibandingkan. */
 int bacaJumlahSensor(void)
 {
     int n;
-    
+    int hasil;   /* hasil scanf: 1 jika angka berhasil dibaca */
+    int valid;
+
     do {
         printf("Jumlah sensor (1-%d): ", MAX_SENSOR);
-        scanf("%d", &n);
+        hasil = scanf("%d", &n);
+        bersihkanInput();
 
-        if (n < 1 || n > MAX_SENSOR) {
+        valid = (hasil == 1 && n >= 1 && n <= MAX_SENSOR);
+        if (!valid) {
             printf("Jumlah sensor tidak valid! Masukkan jumlah sensor antara 1 sampai %d\n", MAX_SENSOR);
         }
-    }
-    while (n < 1 || n > MAX_SENSOR);
+    } while (!valid);
 
     return n;
 }
@@ -69,16 +86,25 @@ int tambahSensor(Sensor data[], int jumlah)
         printf("Kode Sensor : %s\n", kode);
 
         printf("Nama Sensor : ");
+        nama[0] = '\0';   /* jika scanf gagal (input habis), nama kosong dan ditolak validasiSensor */
         scanf(" %50[^\n]", nama);   /* spasi di depan membuang Enter sisa; maks 50 karakter */
-        
+        bersihkanInput();
+
         printf("Jenis Sensor (1, 2 atau 3) : ");
         scanf(" %c", &jenis);   /* spasi di depan %c wajib, jika tidak Enter terbaca sebagai jenis */
+        bersihkanInput();
 
         printf("Nilai Sensor : ");
-        scanf("%lf", &nilai);
-        
+        if (scanf("%lf", &nilai) != 1) {
+            nilai = 0;   /* gagal baca: dianggap 0 agar ditolak validasiSensor */
+        }
+        bersihkanInput();
+
         printf("Batas Tekanan (bar) : ");
-        scanf("%lf", &batas);
+        if (scanf("%lf", &batas) != 1) {
+            batas = 0;   /* sama seperti nilai */
+        }
+        bersihkanInput();
 
         valid = validasiSensor(nama, jenis, nilai, batas);
         if (!valid) {
@@ -116,19 +142,24 @@ void tampilMenu(void)
 }
 
 /* Baca pilihan menu, ulangi sampai 1..3.
-   Return: pilihan yang valid. */
+   Return: pilihan yang valid. Pengecekan hasil scanf sama seperti
+   bacaJumlahSensor. */
 int bacaPilihanMenu(void)
 {
     int pilihan;
-    
+    int hasil;   /* hasil scanf: 1 jika angka berhasil dibaca */
+    int valid;
+
     do {
         printf("\nPilihan: ");
-        scanf("%d", &pilihan);
+        hasil = scanf("%d", &pilihan);
+        bersihkanInput();
 
-        if (pilihan < 1 || pilihan > 3) {
+        valid = (hasil == 1 && pilihan >= 1 && pilihan <= 3);
+        if (!valid) {
             printf("nilai opsi menu tidak valid, masukan nilai 1, 2 atau 3.\n");
         }
-    } while (pilihan < 1 || pilihan > 3);
+    } while (!valid);
 
-    return pilihan;  
+    return pilihan;
 }

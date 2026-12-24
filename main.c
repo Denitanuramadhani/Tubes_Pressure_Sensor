@@ -14,6 +14,7 @@ int main(void)
         tampilMenu();
         pilihan = bacaPilihanMenu();
 
+        /* bacaPilihanMenu menjamin pilihan 1..3, jadi tanpa default */
         switch (pilihan) {
             case 1:
                 if (jumlah < maksimum) {
@@ -23,7 +24,12 @@ int main(void)
                 }
                 break;
             case 2:
-                cetakLaporan(data, jumlah);
+                /* laporan butuh minimal satu sensor (hindari bagi dengan nol) */
+                if (jumlah == 0) {
+                    printf("Belum ada data sensor.\n");
+                } else {
+                    cetakLaporan(data, jumlah);
+                }
                 break;
             case 3:
                 printf("Program selesai.\n");
