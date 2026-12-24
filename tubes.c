@@ -7,7 +7,7 @@
 typedef struct {
     char   kode[10];
     char   nama[51];
-    int    jenis;
+    char    jenis;
     double nilai;
     double batas;
     double aktual;
