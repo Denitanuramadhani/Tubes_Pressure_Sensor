@@ -13,12 +13,12 @@ int bacaJumlahSensor(void)
         scanf("%d", &n);
 
         if (n < 1 || n > MAX_SENSOR) {
-            printf("Jumlah sensor tidak valid! Masukkan jumlah sensor antara 1  sampai %d\n", MAX_SENSOR);
+            printf("Jumlah sensor tidak valid! Masukkan jumlah sensor antara 1 sampai %d\n", MAX_SENSOR);
         }
     }
     while (n < 1 || n > MAX_SENSOR);
 
-    return n; 
+    return n;
 }
 
 /* Isi kode dengan "P" + nomor urut 2 digit, mis. 4 -> "P04".
@@ -53,7 +53,48 @@ int validasiSensor(char nama[], char jenis, double nilai, double batas)
    Return: jumlah + 1. Pemanggil menjamin jumlah < MAX_SENSOR. */
 int tambahSensor(Sensor data[], int jumlah)
 {
-    return jumlah;
+    char kode[10];
+    char nama[51];
+    char jenis;
+    double nilai;
+    double batas;
+    int valid;
+
+    buatKode(jumlah + 1, kode);
+
+    printf("Masukan data penggunaan alat berikut:\n");
+    do {
+        printf("Kode Sensor : %s\n", kode);
+
+        printf("Nama Sensor : ");
+        scanf(" %50[^\n]", nama);
+        
+        printf("Jenis Sensor (1, 2 atau 3) : ");
+        scanf(" %c", &jenis);
+
+        printf("Nilai Sensor : ");
+        scanf("%lf", &nilai);
+        
+        printf("Batas Tekanan (bar) : ");
+        scanf("%lf", &batas);
+
+        valid = validasiSensor(nama, jenis, nilai, batas);
+        if (!valid) {
+            printf("Data sensor tidak valid!\n");
+            printf("Periksa Kembali kode sensor, nama sensor, jenis sensor, nilai sensor dan batas tekanan\n");
+            printf("Ulangi pengisian data.\n");
+        }
+    } while (!valid);
+
+    strcpy(data[jumlah].kode, kode);
+    strcpy(data[jumlah].nama, nama);
+    data[jumlah].jenis = jenis;
+    data[jumlah].nilai = nilai;
+    data[jumlah].batas = batas;
+
+    hitungSensor(data, jumlah);
+
+    return jumlah + 1;
 }
 
 /* Tampilkan judul, tabel jenis sensor, dan menu. */
