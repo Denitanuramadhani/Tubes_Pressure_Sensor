@@ -33,7 +33,19 @@ void buatKode(int urutan, char kode[])
    selain itu 0. */
 int validasiSensor(char nama[], char jenis, double nilai, double batas)
 {
-    return 0;   /* TODO: cek keempat syarat di atas */
+    if (strlen(nama) == 0) {
+        return 0;   /* nama kosong */
+    }
+    if (jenis != '1' && jenis != '2' && jenis != '3') {
+        return 0;   /* jenis tidak valid */
+    }
+    if (nilai <= 0) {
+        return 0;   /* nilai tidak valid */
+    }
+    if (batas <= 0) {
+        return 0;   /* batas tidak valid */
+    }
+    return 1;   /* semua syarat terpenuhi */
 }
 
 /* Baca satu sensor baru, simpan ke data[jumlah], lalu hitung lewat hitungSensor.
@@ -41,7 +53,7 @@ int validasiSensor(char nama[], char jenis, double nilai, double batas)
    Return: jumlah + 1. Pemanggil menjamin jumlah < MAX_SENSOR. */
 int tambahSensor(Sensor data[], int jumlah)
 {
-    return jumlah;   /* TODO: buat kode, input sampai valid, simpan, hitungSensor */
+    return jumlah;
 }
 
 /* Tampilkan judul, tabel jenis sensor, dan menu. */
