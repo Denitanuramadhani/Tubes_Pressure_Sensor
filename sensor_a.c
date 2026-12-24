@@ -45,12 +45,14 @@ int validasiSensor(char nama[], char jenis, double nilai, double batas)
     if (batas <= 0) {
         return 0;   /* batas tidak valid */
     }
-    return 1;   /* semua syarat terpenuhi */
+    return 1;
 }
 
 /* Baca satu sensor baru, simpan ke data[jumlah], lalu hitung lewat hitungSensor.
    data: input-output (diisi). jumlah: input, sensor yang sudah ada.
-   Return: jumlah + 1. Pemanggil menjamin jumlah < MAX_SENSOR. */
+   Return: jumlah + 1. Pemanggil menjamin jumlah < MAX_SENSOR.
+   Input ditampung di variabel sementara agar data tidak valid
+   tidak masuk ke array. */
 int tambahSensor(Sensor data[], int jumlah)
 {
     char kode[10];
@@ -67,10 +69,10 @@ int tambahSensor(Sensor data[], int jumlah)
         printf("Kode Sensor : %s\n", kode);
 
         printf("Nama Sensor : ");
-        scanf(" %50[^\n]", nama);
+        scanf(" %50[^\n]", nama);   /* spasi di depan membuang Enter sisa; maks 50 karakter */
         
         printf("Jenis Sensor (1, 2 atau 3) : ");
-        scanf(" %c", &jenis);
+        scanf(" %c", &jenis);   /* spasi di depan %c wajib, jika tidak Enter terbaca sebagai jenis */
 
         printf("Nilai Sensor : ");
         scanf("%lf", &nilai);
@@ -92,12 +94,12 @@ int tambahSensor(Sensor data[], int jumlah)
     data[jumlah].nilai = nilai;
     data[jumlah].batas = batas;
 
-    hitungSensor(data, jumlah);
+    hitungSensor(data, jumlah);   /* titik sambung ke Bagian B */
 
     return jumlah + 1;
 }
 
-/* Tampilkan judul, tabel jenis sensor, dan menu. */
+/* Tampilkan judul, tabel jenis sensor, dan menu. Tanpa parameter. */
 void tampilMenu(void)
 { 
     printf("\nSISTEM MONITORING SENSOR TEKANAN INDUSTRI\n");
@@ -117,5 +119,16 @@ void tampilMenu(void)
    Return: pilihan yang valid. */
 int bacaPilihanMenu(void)
 {
-    return 0;   /* TODO: loop baca pilihan, pesan error jika di luar 1..3 */
+    int pilihan;
+    
+    do {
+        printf("\nPilihan: ");
+        scanf("%d", &pilihan);
+
+        if (pilihan < 1 || pilihan > 3) {
+            printf("nilai opsi menu tidak valid, masukan nilai 1, 2 atau 3.\n");
+        }
+    } while (pilihan < 1 || pilihan > 3);
+
+    return pilihan;  
 }
