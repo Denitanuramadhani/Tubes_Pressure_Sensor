@@ -25,7 +25,7 @@ int bacaJumlahSensor(void)
    urutan: input. kode: output (minimal 4 karakter dengan '\0'). */
 void buatKode(int urutan, char kode[])
 {
-    /* TODO: sprintf(kode, "P%02d", urutan); */
+    sprintf(kode, "P%02d", urutan);
 }
 
 /* Cek data sensor, semua parameter input.
