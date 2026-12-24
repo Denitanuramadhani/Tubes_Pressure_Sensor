@@ -99,8 +99,18 @@ int tambahSensor(Sensor data[], int jumlah)
 
 /* Tampilkan judul, tabel jenis sensor, dan menu. */
 void tampilMenu(void)
-{
-    /* TODO: cetak sesuai tampilan di soal */
+{ 
+    printf("\nSISTEM MONITORING SENSOR TEKANAN INDUSTRI\n");
+    printf("Jenis Sensor\n");
+    printf("Kode\tJenis Sensor\tKarakteristik\n");
+    printf("1\tSensor Bar\tMenghasilkan pembacaan tekanan dalam satuan bar\n");
+    printf("2\tSensor kPa\tMenghasilkan pembacaan tekanan dalam satuan kilopascal (kPa)\n");
+    printf("3\tSensor PSI\tMenghasilkan pembacaan tekanan dalam satuan pound per square inch (psi)\n");
+
+    printf("\nMenu\n");
+    printf("1. Input Data\n");
+    printf("2. Cetak Data\n");
+    printf("3. Keluar Program\n");
 }
 
 /* Baca pilihan menu, ulangi sampai 1..3.
