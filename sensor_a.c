@@ -87,12 +87,15 @@ int tambahSensor(Sensor data[], int jumlah)
 
         printf("Nama Sensor : ");
         nama[0] = '\0';   /* jika scanf gagal (input habis), nama kosong dan ditolak validasiSensor */
-        scanf(" %50[^\n]", nama);   /* spasi di depan membuang Enter sisa; maks 50 karakter */
+        scanf("%50[^\n]", nama);   /* tanpa spasi di depan: baris kosong gagal dibaca, nama tetap kosong, lalu ditolak; maks 50 karakter */
         bersihkanInput();
 
         printf("Jenis Sensor (1, 2 atau 3) : ");
-        scanf(" %c", &jenis);   /* spasi di depan %c wajib, jika tidak Enter terbaca sebagai jenis */
-        bersihkanInput();
+        jenis = '\n';   /* nilai awal jika scanf gagal (input habis): tidak valid */
+        scanf("%c", &jenis);   /* tanpa spasi di depan: Enter kosong terbaca sebagai '\n' dan ditolak */
+        if (jenis != '\n') {
+            bersihkanInput();   /* Enter sudah terbaca sendiri, jangan dibuang lagi */
+        }
 
         printf("Nilai Sensor : ");
         if (scanf("%lf", &nilai) != 1) {
